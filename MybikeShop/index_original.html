@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyBike – Fahrradteile & Montagekurse</title>
+  <style>
+    /* Farben zentral festlegen: Schwarz als Hintergrund, Gold für Schrift */
+    :root {
+      --schwarz: #0b0b0b;
+      --karte: #161616;
+      --gold: #d4af37;
+      --gold-hell: #f1d77a;
+      --gold-dunkel: #9c7c1f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--schwarz);
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--gold-hell); }
+
+    /* ---------- Kopfbereich ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      border-bottom: 1px solid var(--gold-dunkel);
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-bild { width: 130px; height: auto; }
+    .logo-text { display: block; line-height: 1.1; }
+    .slogan { display: block; font-size: 0.95rem; font-style: italic; font-weight: normal; letter-spacing: 1px; color: var(--gold); }
+    .logo span span { color: var(--gold-hell); }
+    nav a {
+      margin-left: 24px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+    nav a:hover { color: #fff; }
+
+    /* ---------- Startbereich ---------- */
+    .hero {
+      text-align: center;
+      padding: 80px 6% 60px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold-hell);
+      margin-bottom: 12px;
+    }
+    .hero p { font-size: 1.2rem; max-width: 650px; margin: 0 auto; }
+
+    /* ---------- Produkte ---------- */
+    section { padding: 40px 6%; }
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 36px;
+      color: var(--gold-hell);
+    }
+    .produkte {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .produkt {
+      background: var(--karte);
+      border: 1px solid var(--gold-dunkel);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .produkt:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+    .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .produkt h3 { color: var(--gold-hell); font-size: 1.3rem; }
+    .details { list-style: none; margin: 12px 0; font-size: 0.95rem; }
+    .details li strong { color: var(--gold-hell); }
+    .beschreibung { font-size: 0.95rem; flex-grow: 1; }
+    .preis {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 16px 0;
+      color: var(--gold-hell);
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--schwarz);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--gold-hell); }
+
+    /* ---------- Kurs-Anzeige ---------- */
+    .kurs {
+      margin: 40px 6% 60px;
+      padding: 48px 6%;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1608, #0b0b0b);
+    }
+    .badge {
+      display: inline-block;
+      background: #b3261e;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      animation: blinken 1.6s infinite;
+    }
+    @keyframes blinken { 50% { opacity: 0.55; } }
+    .kurs h2 { margin-bottom: 16px; }
+    .kurs p { max-width: 700px; margin: 0 auto 20px; font-size: 1.1rem; }
+    .kurs-infos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 24px 0;
+    }
+    .kurs-infos div {
+      border: 1px solid var(--gold-dunkel);
+      border-radius: 8px;
+      padding: 12px 20px;
+      min-width: 150px;
+    }
+    .kurs-infos strong { display: block; color: var(--gold-hell); font-size: 1.2rem; }
+    .plaetze { font-size: 1.2rem; margin-bottom: 20px; }
+    .plaetze span { color: var(--gold-hell); font-weight: bold; font-size: 1.5rem; }
+
+
+    /* Produktfotos */
+    .produkt img {
+      width: 100%; height: 200px; object-fit: cover;
+      border-radius: 8px; border: 1px solid var(--gold-dunkel);
+      margin-bottom: 14px; background: #222;
+    }
+    /* Kurs: Trainerfoto links, Text rechts */
+    .kurs-inhalt {
+      display: flex; flex-wrap: wrap; gap: 40px;
+      align-items: center; justify-content: center; text-align: left;
+    }
+    .kurs-text { flex: 1 1 380px; }
+    .kurs-text h2 { text-align: left; }
+    .trainer p { margin: 4px 0 0; }
+    .kurs-text p { margin-left: 0; }
+    .kurs .kurs-infos { justify-content: flex-start; }
+    .trainer { flex: 0 1 300px; text-align: center; }
+    .trainer img {
+      width: 100%; max-width: 300px; aspect-ratio: 3 / 4; object-fit: cover;
+      border: 3px solid var(--gold); border-radius: 14px;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+    }
+    .trainer-name { color: var(--gold-hell); font-size: 1.3rem; font-weight: bold; margin: 12px 0 0; }
+    .trainer-rolle { font-size: 0.95rem; margin: 0; }
+    .credits { font-size: 0.75rem; opacity: 0.7; margin-top: 8px; }
+
+    /* ---------- Fußbereich ---------- */
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--gold-dunkel);
+      font-size: 0.9rem;
+    }
+
+    /* Kleine Bildschirme: Menü untereinander */
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 10px; }
+      nav a { margin: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 480 170" class="logo-bild" role="img" aria-label="MyBike Logo"><defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c7c1f"/>
+      <stop offset="0.5" stop-color="#f1d77a"/>
+      <stop offset="1" stop-color="#d4af37"/>
+    </linearGradient>
+  </defs><!-- Eine einzige geschwungene Linie bildet die Berge -->
+  <path d="M10 178 C55 178 70 150 105 150 S150 162 180 142 S265 58 305 46 S352 72 368 100 S398 130 414 127 S448 160 470 178" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Radfahrer auf dem Anstieg (gedreht, damit er bergauf fährt) -->
+  <g transform="translate(230 99) rotate(-40) translate(0 -21)" fill="none" stroke="#f1d77a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="-26" cy="0" r="17"/>
+    <circle cx="26" cy="0" r="17"/>
+    <path d="M-26 0 L-6 0 L14 -24 L-12 -24 Z M-6 0 L-14 -30 M26 0 L14 -24 L12 -32"/>
+    <path d="M7 -33 L17 -32 M-19 -31 L-8 -31"/>
+    <path d="M-13 -33 L-1 -15 L-6 0 M-13 -33 L10 -48 L14 -33"/>
+    <circle cx="17" cy="-55" r="7" fill="#f1d77a"/>
+  </g></svg><div><span class="logo-text">My<span>Bike</span></span><span class="slogan">Alles für dein Fahrrad</span></div></div>
+    <nav>
+      <a href="#produkte">Produkte</a>
+      <a href="#kurs">Montagekurs</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Premium-Fahrradteile für dein Rad</h1>
+    <p>Bei MyBike findest du hochwertige Komponenten der besten Marken – geprüft, ausgewählt und schnell geliefert.</p>
+  </div>
+
+  <!-- ===== Die 5 Produkte ===== -->
+  <section id="produkte">
+    <h2>Unsere Top-Produkte</h2>
+    <div class="produkte">
+      <div class="produkt">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Shimano_xt_rear_derailleur.jpg/500px-Shimano_xt_rear_derailleur.jpg" alt="Shimano Deore XT Schaltwerk" loading="lazy">
+        <h3>Schaltwerk</h3>
+        <ul class="details">
+          <li><strong>Marke:</strong> Shimano</li>
+          <li><strong>Modell:</strong> Deore XT</li>
+        </ul>
+        <p class="beschreibung">Robustes Mountainbike-Schaltwerk für präzise und zuverlässige Gangwechsel im Gelände.</p>
+        <div class="preis">89,90 €</div>
+        <button class="button" onclick="inDenWarenkorb('Shimano Deore XT Schaltwerk')">In den Warenkorb</button>
+      </div>
+
+      <div class="produkt">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Bicycle_crankset_Shimano_105_R7000_%28chainring_50-34%2C_length_172.5mm%2C_11_speed%29.jpg/500px-Bicycle_crankset_Shimano_105_R7000_%28chainring_50-34%2C_length_172.5mm%2C_11_speed%29.jpg" alt="Shimano 105 Kurbelgarnitur" loading="lazy">
+        <h3>Kurbelgarnitur</h3>
+        <ul class="details">
+          <li><strong>Marke:</strong> Shimano</li>
+          <li><strong>Modell:</strong> 105 FC-R7000 (50/34, 172,5 mm)</li>
+        </ul>
+        <p class="beschreibung">Steife 11-fach-Kurbel fürs Rennrad – leicht, langlebig und mit sauberer Kraftübertragung.</p>
+        <div class="preis">139,00 €</div>
+        <button class="button" onclick="inDenWarenkorb('Shimano 105 FC-R7000')">In den Warenkorb</button>
+      </div>
+
+      <div class="produkt">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Michelin_Lithion_2.jpg/500px-Michelin_Lithion_2.jpg" alt="Michelin Lithion 2 Rennradreifen" loading="lazy">
+        <h3>Rennradreifen</h3>
+        <ul class="details">
+          <li><strong>Marke:</strong> Michelin</li>
+          <li><strong>Modell:</strong> Lithion 2 (700×23C)</li>
+        </ul>
+        <p class="beschreibung">Leichter Reifen (ca. 220 g) mit gutem Grip – ideal für Training und lange Ausfahrten.</p>
+        <div class="preis">29,95 €</div>
+        <button class="button" onclick="inDenWarenkorb('Michelin Lithion 2')">In den Warenkorb</button>
+      </div>
+
+      <div class="produkt">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Brooks_1.jpg/500px-Brooks_1.jpg" alt="Brooks Ledersattel am Fahrrad" loading="lazy">
+        <h3>Ledersattel</h3>
+        <ul class="details">
+          <li><strong>Marke:</strong> Brooks England</li>
+          <li><strong>Modell:</strong> B17 Standard</li>
+        </ul>
+        <p class="beschreibung">Klassischer Sattel aus echtem Leder, der sich mit der Zeit perfekt an den Fahrer anpasst.</p>
+        <div class="preis">119,00 €</div>
+        <button class="button" onclick="inDenWarenkorb('Brooks B17')">In den Warenkorb</button>
+      </div>
+
+      <div class="produkt">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Rearbikegears.jpg/500px-Rearbikegears.jpg" alt="Fahrradkassette mit Kette" loading="lazy">
+        <h3>Kassette &amp; Kette</h3>
+        <ul class="details">
+          <li><strong>Marke:</strong> Shimano</li>
+          <li><strong>Modell:</strong> HG-Kassette mit passender Kette</li>
+        </ul>
+        <p class="beschreibung">Verschleißteile-Set für den Antrieb – für ruhigen Lauf und saubere Schaltvorgänge.</p>
+        <div class="preis">49,90 €</div>
+        <button class="button" onclick="inDenWarenkorb('Kassette und Kette')">In den Warenkorb</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Kurs-Anzeige ===== -->
+  <div class="kurs" id="kurs">
+    <div class="kurs-inhalt">
+      <div class="kurs-text">
+        <div class="badge">⚠ BEGRENZTE PLÄTZE</div>
+        <h2>Workshop: Baue dein eigenes Fahrrad!</h2>
+        <p>Lerne in unserem praxisnahen Training Schritt für Schritt, wie du dein Fahrrad selbst montierst – vom Rahmen über Schaltung und Bremsen bis zur perfekten Einstellung. Werkzeug und Material stellen wir.</p>
+
+        <div class="kurs-infos">
+          <div><strong>2 Tage</strong>Intensivkurs</div>
+          <div><strong>Max. 8</strong>Teilnehmende</div>
+          <div><strong>249 €</strong>inkl. Werkzeug</div>
+        </div>
+
+        <p class="plaetze">Nur noch <span id="freiePlaetze">5</span> Plätze frei!</p>
+        <button class="button" onclick="platzReservieren()">Jetzt Platz sichern</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="kontakt">
+    <p>© 2026 MyBike – Fahrradteile & Werkstatt</p>
+    <p>Musterstraße 1 · 12345 Musterstadt · info@mybike-beispiel.de</p>
+    <p class="credits">Produktfotos: Wikimedia Commons (CC BY-SA) – C. Corleis, Petar Milošević, Süleyman Habib, Thegreenj. Fotos zeigen Beispielprodukte.</p>
+  </footer>
+
+  <script>
+    // Zeigt eine Meldung, wenn ein Produkt in den Warenkorb gelegt wird
+    function inDenWarenkorb(produkt) {
+      alert(produkt + " wurde in den Warenkorb gelegt.");
+    }
+
+    // Verringert die freien Kursplätze bei jeder Reservierung
+    let freiePlaetze = 5;
+    function platzReservieren() {
+      if (freiePlaetze > 0) {
+        freiePlaetze--;
+        document.getElementById("freiePlaetze").textContent = freiePlaetze;
+        alert("Dein Platz ist reserviert! Wir melden uns per E-Mail.");
+      } else {
+        alert("Leider ausgebucht – bitte melde dich für den nächsten Termin an.");
+      }
+    }
+  </script>
+
+</body>
+</html>
